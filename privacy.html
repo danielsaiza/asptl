@@ -39,30 +39,25 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 16px;
       padding-bottom: 24px;
       margin-bottom: 32px;
       border-bottom: 1px solid var(--border);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 700;
-    }
-
     .brand img {
-      width: 36px;
-      height: 36px;
+      width: 240px;
+      max-width: 100%;
+      height: auto;
+      display: block;
     }
 
     .back {
       text-decoration: none;
       color: var(--orange);
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
+      white-space: nowrap;
     }
 
     h1 {
@@ -97,6 +92,13 @@
       color: var(--muted);
       text-align: center;
     }
+
+    @media (max-width: 480px) {
+      .top-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
   </style>
 </head>
 <body>
@@ -104,10 +106,9 @@
   <div class="container">
     <div class="top-bar">
       <a href="index.html" class="brand">
-        <img src="logo.svg" alt="Logo" />
-        <span>A Small Punch To Life</span>
+        <img src="logo.png" alt="A Small Punch To Life Logo" />
       </a>
-      <a href="index.html" class="back">← Back</a>
+      <a href="index.html" class="back">← Back to Home</a>
     </div>
 
     <h1>Privacy Policy</h1>
@@ -120,7 +121,7 @@
 
     <h2>2. Information We Collect</h2>
     <p>
-      We do not require user accounts, tracking cookies, or personal data forms to browse this website. Standard technical logs (such as IP address or browser type) may be processed automatically by our hosting provider (GitHub Pages) strictly for security and site delivery.
+      If you voluntarily submit your email address through our "Stay connected" form, we use it solely to share updates about our foundation and rescue initiatives. Standard technical logs (such as IP address or browser type) may also be processed automatically by our hosting provider (GitHub Pages) strictly for security and site delivery.
     </p>
 
     <h2>3. External Links</h2>
