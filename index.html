@@ -3,21 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A Small Punch To Life — Animal Rescue Foundation</title>
+  <title>A Small Punch To Life</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-white: #ffffff;
-      --bg-soft: #fff8f2;
-      --orange-main: #ff7a2f;
-      --orange-dark: #e65c12;
-      --orange-light: #ffe8d9;
-      --text-dark: #2b211b;
-      --text-muted: #6b5b52;
-      --radius: 18px;
-      --shadow: 0 12px 30px rgba(255, 122, 47, 0.12);
+      --bg: #ffffff;
+      --surface: #fff9f5;
+      --orange: #ff7a2f;
+      --orange-hover: #e56217;
+      --border: #ffe5d4;
+      --text: #1f1916;
+      --muted: #756860;
     }
 
     * {
@@ -26,527 +24,142 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
-      font-family: 'Nunito', system-ui, sans-serif;
-      background-color: var(--bg-white);
-      color: var(--text-dark);
-      line-height: 1.6;
-    }
-
-    /* Sticky Top Navigation */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--orange-light);
-    }
-
-    .nav-container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 14px 24px;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
       display: flex;
-      align-items: center;
+      flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
-    }
-
-    .brand {
-      display: flex;
       align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--text-dark);
-      font-weight: 800;
-      font-size: 1.15rem;
+      text-align: center;
+      padding: 32px 20px;
     }
 
-    .brand-logo {
-      width: 44px;
-      height: 44px;
-      flex-shrink: 0;
+    main {
+      max-width: 480px;
+      width: 100%;
+      margin: auto 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .logo {
+      width: 112px;
+      height: 112px;
+      margin-bottom: 24px;
       transition: transform 0.25s ease;
     }
 
-    .brand:hover .brand-logo {
-      transform: rotate(-6deg) scale(1.05);
+    .logo:hover {
+      transform: scale(1.04);
     }
 
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-
-    nav a {
-      text-decoration: none;
-      color: var(--text-muted);
+    h1 {
+      font-size: 1.95rem;
       font-weight: 700;
-      font-size: 0.95rem;
-      transition: color 0.2s ease;
-    }
-
-    nav a:hover {
-      color: var(--orange-main);
-    }
-
-    .btn-nav {
-      background: var(--orange-main);
-      color: #ffffff !important;
-      padding: 9px 18px;
-      border-radius: 999px;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-
-    .btn-nav:hover {
-      background: var(--orange-dark);
-      transform: translateY(-1px);
-    }
-
-    /* Hero Section */
-    .hero {
-      background: linear-gradient(180deg, var(--bg-soft) 0%, var(--bg-white) 100%);
-      padding: 72px 24px 64px;
-      text-align: center;
-      max-width: 100%;
-    }
-
-    .hero-inner {
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
-    .hero-badge {
-      display: inline-block;
-      background: var(--orange-light);
-      color: var(--orange-dark);
-      font-weight: 800;
-      font-size: 0.85rem;
-      padding: 6px 16px;
-      border-radius: 999px;
-      margin-bottom: 20px;
-      letter-spacing: 0.4px;
-    }
-
-    .hero-monkey {
-      width: 118px;
-      height: 118px;
-      margin: 0 auto 22px;
-      display: block;
-      filter: drop-shadow(0 10px 18px rgba(255, 122, 47, 0.22));
-      transition: transform 0.3s ease;
-    }
-
-    .hero-monkey:hover {
-      transform: scale(1.06);
-    }
-
-    .hero h1 {
-      font-size: clamp(2.1rem, 5vw, 3.25rem);
-      font-weight: 800;
-      line-height: 1.15;
-      margin-bottom: 16px;
-      color: var(--text-dark);
-    }
-
-    .hero h1 span {
-      color: var(--orange-main);
-    }
-
-    .hero p {
-      font-size: 1.12rem;
-      color: var(--text-muted);
-      margin-bottom: 32px;
-    }
-
-    .hero-actions {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary {
-      background: var(--orange-main);
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 800;
-      padding: 14px 30px;
-      border-radius: 999px;
-      box-shadow: var(--shadow);
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-
-    .btn-primary:hover {
-      background: var(--orange-dark);
-      transform: translateY(-2px);
-    }
-
-    .btn-secondary {
-      background: #ffffff;
-      color: var(--orange-dark);
-      border: 2px solid var(--orange-light);
-      text-decoration: none;
-      font-weight: 800;
-      padding: 12px 28px;
-      border-radius: 999px;
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--orange-main);
-      background: var(--bg-soft);
-    }
-
-    /* General Content Sections */
-    .content-section {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 64px 24px;
-    }
-
-    .section-title {
-      text-align: center;
-      margin-bottom: 42px;
-    }
-
-    .section-title h2 {
-      font-size: 2rem;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .section-title p {
-      color: var(--text-muted);
-      max-width: 560px;
-      margin: 0 auto;
-      font-size: 1.05rem;
-    }
-
-    /* Cards Grid */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 24px;
-    }
-
-    .card {
-      background: var(--bg-soft);
-      border: 1px solid var(--orange-light);
-      border-radius: var(--radius);
-      padding: 30px 26px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow);
-    }
-
-    .card-icon {
-      width: 50px;
-      height: 50px;
-      border-radius: 14px;
-      background: var(--orange-main);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 18px;
-    }
-
-    .step-badge {
-      display: inline-block;
-      background: var(--orange-light);
-      color: var(--orange-dark);
-      font-weight: 800;
-      font-size: 0.82rem;
-      padding: 4px 12px;
-      border-radius: 999px;
+      letter-spacing: -0.02em;
       margin-bottom: 12px;
     }
 
-    .card h3 {
-      font-size: 1.25rem;
-      font-weight: 800;
-      margin-bottom: 8px;
+    p.mission {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.65;
+      margin-bottom: 32px;
     }
 
-    .card p {
-      color: var(--text-muted);
-      font-size: 0.98rem;
-    }
-
-    /* Social Banner */
-    .social-box {
-      background: linear-gradient(135deg, var(--orange-main), #ff964f);
-      color: #ffffff;
-      border-radius: 26px;
-      padding: 52px 28px;
-      text-align: center;
-      box-shadow: var(--shadow);
-    }
-
-    .social-box h2 {
-      font-size: 2rem;
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
-
-    .social-box p {
-      max-width: 540px;
-      margin: 0 auto 30px;
-      opacity: 0.95;
-      font-size: 1.05rem;
-    }
-
-    .social-buttons {
+    .actions {
       display: flex;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      max-width: 260px;
     }
 
-    .social-btn {
+    .btn {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      background: #ffffff;
-      color: var(--text-dark);
+      justify-content: center;
+      gap: 8px;
       text-decoration: none;
-      font-weight: 800;
-      padding: 13px 24px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 13px 22px;
       border-radius: 999px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: all 0.2s ease;
     }
 
-    .social-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+    .btn-primary {
+      background-color: var(--orange);
+      color: #ffffff;
     }
 
-    .social-btn svg {
-      width: 18px;
-      height: 18px;
-      fill: var(--orange-main);
+    .btn-primary:hover {
+      background-color: var(--orange-hover);
+      transform: translateY(-1px);
     }
 
-    /* Footer */
+    .btn-outline {
+      background-color: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
     footer {
-      text-align: center;
-      padding: 32px 24px;
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      border-top: 1px solid var(--orange-light);
+      margin-top: 48px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
     }
 
-    @media (max-width: 640px) {
-      .nav-container {
-        flex-direction: column;
-        gap: 12px;
-      }
-      nav {
-        justify-content: center;
-        gap: 16px;
-      }
-      .hero {
-        padding: 52px 20px 48px;
-      }
+    footer a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    footer a:hover {
+      color: var(--orange);
+    }
+
+    .divider {
+      color: #d6c8bf;
     }
   </style>
 </head>
 <body>
 
-  <!-- Sticky Navigation Bar -->
-  <header>
-    <div class="nav-container">
-      <a href="#home" class="brand">
-        <!-- Custom Cute Orange Monkey SVG Logo -->
-        <svg class="brand-logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="A Small Punch To Life Monkey Logo">
-          <circle cx="50" cy="50" r="48" fill="#FFE8D9"/>
-          <!-- Ears -->
-          <circle cx="23" cy="48" r="12" fill="#FF7A2F"/>
-          <circle cx="23" cy="48" r="6" fill="#FFD1B3"/>
-          <circle cx="77" cy="48" r="12" fill="#FF7A2F"/>
-          <circle cx="77" cy="48" r="6" fill="#FFD1B3"/>
-          <!-- Head -->
-          <circle cx="50" cy="52" r="26" fill="#FF7A2F"/>
-          <!-- Cream Face Mask -->
-          <ellipse cx="50" cy="57" rx="18" ry="15" fill="#FFF8F2"/>
-          <circle cx="43" cy="46" r="7" fill="#FFF8F2"/>
-          <circle cx="57" cy="46" r="7" fill="#FFF8F2"/>
-          <!-- Eyes -->
-          <circle cx="43" cy="46" r="3.2" fill="#2B211B"/>
-          <circle cx="57" cy="46" r="3.2" fill="#2B211B"/>
-          <circle cx="44" cy="45" r="1" fill="#FFFFFF"/>
-          <circle cx="58" cy="45" r="1" fill="#FFFFFF"/>
-          <!-- Nose & Smile -->
-          <circle cx="47.5" cy="55" r="1.5" fill="#2B211B"/>
-          <circle cx="52.5" cy="55" r="1.5" fill="#2B211B"/>
-          <path d="M43 61C45.5 64.5 54.5 64.5 57 61" stroke="#2B211B" stroke-width="2.6" stroke-linecap="round"/>
-        </svg>
-        <span>A Small Punch To Life</span>
-      </a>
+  <main>
+    <img src="logo.svg" alt="A Small Punch To Life Logo" class="logo" />
+    <h1>A Small Punch To Life</h1>
+    <p class="mission">
+      An animal welfare foundation dedicated to giving every rescued life a gentle push toward safety, care, and a loving home.
+    </p>
 
-      <nav>
-        <a href="#home">Home</a>
-        <a href="#mission">Our Mission</a>
-        <a href="#help">How to Help</a>
-        <a href="#follow" class="btn-nav">Follow Us</a>
-      </nav>
+    <div class="actions">
+      <a href="donate.html" class="btn btn-primary">Donate</a>
+      <!-- Cambia el enlace de Instagram por el tuyo real -->
+      <a href="https://instagram.com/asmallpunchtolife" target="_blank" rel="noopener" class="btn btn-outline">Instagram</a>
     </div>
-  </header>
+  </main>
 
-  <!-- Hero Section -->
-  <section id="home" class="hero">
-    <div class="hero-inner">
-      <span class="hero-badge">Animal Protection Foundation</span>
-
-      <!-- Central Monkey Mascot -->
-      <svg class="hero-monkey" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <circle cx="50" cy="50" r="48" fill="#FFE8D9"/>
-        <circle cx="23" cy="48" r="12" fill="#FF7A2F"/>
-        <circle cx="23" cy="48" r="6" fill="#FFD1B3"/>
-        <circle cx="77" cy="48" r="12" fill="#FF7A2F"/>
-        <circle cx="77" cy="48" r="6" fill="#FFD1B3"/>
-        <circle cx="50" cy="52" r="26" fill="#FF7A2F"/>
-        <ellipse cx="50" cy="57" rx="18" ry="15" fill="#FFF8F2"/>
-        <circle cx="43" cy="46" r="7" fill="#FFF8F2"/>
-        <circle cx="57" cy="46" r="7" fill="#FFF8F2"/>
-        <circle cx="43" cy="46" r="3.2" fill="#2B211B"/>
-        <circle cx="57" cy="46" r="3.2" fill="#2B211B"/>
-        <circle cx="44" cy="45" r="1" fill="#FFFFFF"/>
-        <circle cx="58" cy="45" r="1" fill="#FFFFFF"/>
-        <circle cx="47.5" cy="55" r="1.5" fill="#2B211B"/>
-        <circle cx="52.5" cy="55" r="1.5" fill="#2B211B"/>
-        <path d="M43 61C45.5 64.5 54.5 64.5 57 61" stroke="#2B211B" stroke-width="2.6" stroke-linecap="round"/>
-      </svg>
-
-      <h1>A small push to <span>change their lives</span></h1>
-      <p>
-        At <strong>A Small Punch To Life</strong>, we rescue, nurture, and give a second chance to vulnerable animals so they can thrive in safe, loving homes.
-      </p>
-
-      <div class="hero-actions">
-        <a href="#help" class="btn-primary">Support Us</a>
-        <a href="#mission" class="btn-secondary">Learn More</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- What We Do Section -->
-  <section id="mission" class="content-section">
-    <div class="section-title">
-      <h2>What We Do</h2>
-      <p>Every small act of kindness adds up to help more animals live healthy, joyful lives.</p>
-    </div>
-
-    <div class="cards-grid">
-      <div class="card">
-        <div class="card-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
-          </svg>
-        </div>
-        <h3>Rescue &amp; Care</h3>
-        <p>We provide nutritious food, safe temporary shelter, and essential veterinary care for animals in need.</p>
-      </div>
-
-      <div class="card">
-        <div class="card-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-            <polyline points="9 22 9 12 15 12 15 22"/>
-          </svg>
-        </div>
-        <h3>Responsible Adoption</h3>
-        <p>We carefully match every rescued animal with compassionate families ready to give them a forever home.</p>
-      </div>
-
-      <div class="card">
-        <div class="card-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M7 20h10"/>
-            <path d="M10 20c5.5-2.5.8-6.4 3-10"/>
-            <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/>
-            <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>
-          </svg>
-        </div>
-        <h3>Awareness &amp; Community</h3>
-        <p>We champion animal welfare, spay/neuter education, and grassroots solidarity campaigns with volunteers.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- How You Can Help Section -->
-  <section id="help" class="content-section">
-    <div class="section-title">
-      <h2>How You Can Help</h2>
-      <p>You don't need to make a giant leap—a small push makes all the difference.</p>
-    </div>
-
-    <div class="cards-grid">
-      <div class="card">
-        <span class="step-badge">Step 01</span>
-        <h3>1. Adopt or Foster</h3>
-        <p>Open your heart and home to a rescued animal permanently, or foster them while they await their family.</p>
-      </div>
-
-      <div class="card">
-        <span class="step-badge">Step 02</span>
-        <h3>2. Donate Food &amp; Supplies</h3>
-        <p>Pet food, medical supplies, cozy blankets, and toys are always appreciated by the animals in our care.</p>
-      </div>
-
-      <div class="card">
-        <span class="step-badge">Step 03</span>
-        <h3>3. Share Our Mission</h3>
-        <p>Spreading the word on social media helps our rescue stories reach more adopters and supporters.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Social Media Banner -->
-  <section id="follow" class="content-section">
-    <div class="social-box">
-      <h2>Connect with A Small Punch To Life</h2>
-      <p>Follow our journey to see daily rescue updates, active campaigns, and adorable animals looking for a home.</p>
-
-      <div class="social-buttons">
-        <!-- Replace URLs with your official foundation links -->
-        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2-.1-1.3-.1-1.6-.1-4.9s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4 1.3-.1 1.6-.1 4.9-.1M12 0C8.7 0 8.3 0 7 .1 5.7.1 4.8.3 4 .6c-.8.3-1.5.7-2.2 1.4C1.1 2.7.7 3.4.4 4.2.1 5 0 5.9 0 7.2 0 8.5 0 8.9 0 12.2s0 3.7.1 5c.1 1.3.3 2.2.6 3 .3.8.7 1.5 1.4 2.2.7.7 1.4 1.1 2.2 1.4.8.3 1.7.5 3 .6 1.3.1 1.7.1 5 .1s3.7 0 5-.1c1.3-.1 2.2-.3 3-.6.8-.3 1.5-.7 2.2-1.4.7-.7 1.1-1.4 1.4-2.2.3-.8.5-1.7.6-3 .1-1.3.1-1.7.1-5s0-3.7-.1-5c-.1-1.3-.3-2.2-.6-3-.3-.8-.7-1.5-1.4-2.2C21.5 1.3 20.8.9 20 .6c-.8-.3-1.7-.5-3-.6C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></svg>
-          Instagram
-        </a>
-
-        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-btn">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.7 0H1.3C.6 0 0 .6 0 1.3v21.3c0 .8.6 1.4 1.3 1.4h11.5v-9.3H9.7v-3.6h3.1V8.4c0-3.1 1.9-4.8 4.7-4.8 1.3 0 2.5.1 2.8.1v3.2h-1.9c-1.5 0-1.8.7-1.8 1.8v2.3h3.6l-.5 3.6h-3.1V24h6.1c.7 0 1.3-.6 1.3-1.3V1.3c0-.7-.6-1.3-1.3-1.3z"/></svg>
-          Facebook
-        </a>
-
-        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="social-btn">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.5V1.5h-3.5v14.1a2.9 2.9 0 1 1-2.1-2.8V9.2a6.4 6.4 0 1 0 5.6 6.4V8.4a8.2 8.2 0 0 0 4.8 1.5V6.7h-1z"/></svg>
-          TikTok
-        </a>
-
-        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-btn">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
-          YouTube
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
   <footer>
-    &copy; 2026 <strong>A Small Punch To Life</strong> — All rights reserved.
+    <span>© 2026 A Small Punch To Life</span>
+    <span class="divider">|</span>
+    <a href="privacy.html">Privacy Policy</a>
   </footer>
 
 </body>
