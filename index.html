@@ -42,7 +42,7 @@
       padding: 28px 36px 32px;
     }
 
-    /* Barra superior con DONATE + menú = */
+    /* Barra superior con DONATE + menú de 3 líneas */
     header {
       width: 100%;
       display: flex;
@@ -74,10 +74,10 @@
       color: #ffffff;
     }
 
-    /* Botón de menú estilo = */
+    /* Botón hamburguesa de 3 líneas */
     .menu-toggle {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border: none;
       background: transparent;
       cursor: pointer;
@@ -85,7 +85,7 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      gap: 5px;
+      gap: 4.5px;
       padding: 6px;
       border-radius: 50%;
       transition: background 0.2s ease;
@@ -100,19 +100,23 @@
       width: 20px;
       height: 1.5px;
       background-color: var(--text);
-      transition: transform 0.25s ease, background-color 0.2s ease;
+      transition: transform 0.25s ease, opacity 0.2s ease, background-color 0.2s ease;
     }
 
     .menu-toggle:hover span {
       background-color: var(--orange-dark);
     }
 
-    .menu-toggle.open span:first-child {
-      transform: translateY(3.25px) rotate(45deg);
+    .menu-toggle.open span:nth-child(1) {
+      transform: translateY(6px) rotate(45deg);
     }
 
-    .menu-toggle.open span:last-child {
-      transform: translateY(-3.25px) rotate(-45deg);
+    .menu-toggle.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle.open span:nth-child(3) {
+      transform: translateY(-6px) rotate(-45deg);
     }
 
     /* Menú desplegable minimalista */
@@ -121,7 +125,7 @@
       top: 76px;
       right: 36px;
       width: 240px;
-      background: rgba(255, 252, 248, 0.94);
+      background: rgba(255, 252, 248, 0.95);
       backdrop-filter: blur(14px);
       border: 1px solid var(--pill-border);
       border-radius: 22px;
@@ -217,7 +221,7 @@
       color: #ffffff;
     }
 
-    /* Secciones editoriales (About, Inspiration, How to Help) */
+    /* Secciones editoriales */
     .content-section {
       max-width: 780px;
       width: 100%;
@@ -409,7 +413,7 @@
       display: none;
     }
 
-    /* Pie de página minimalista */
+    /* Pie de página minimalista (solo Donate | Privacy Policy | Terms of Use) */
     footer {
       width: 100%;
       text-align: center;
@@ -424,7 +428,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
       flex-wrap: wrap;
     }
 
@@ -471,16 +475,17 @@
 </head>
 <body>
 
-  <!-- Barra superior: botón DONATE + botón menú = -->
+  <!-- Barra superior: botón DONATE + botón menú de 3 líneas -->
   <header>
     <a href="donate.html" class="top-donate">Donate</a>
     <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
       <span></span>
       <span></span>
+      <span></span>
     </button>
   </header>
 
-  <!-- Panel desplegable del menú = -->
+  <!-- Panel desplegable del menú -->
   <nav class="nav-drawer" id="navDrawer" aria-label="Site navigation">
     <a href="#about">About</a>
     <a href="#inspiration">Inspiration — Punch</a>
@@ -488,6 +493,7 @@
     <div class="drawer-divider"></div>
     <a href="donate.html">Donate</a>
     <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Use</a>
   </nav>
 
   <!-- Portada principal -->
@@ -577,20 +583,14 @@
   <footer>
     <div>© 2026 A Small Punch To Life — Animal Welfare Foundation</div>
     <div class="footer-links">
-      <a href="#about">About</a>
-      <span>|</span>
-      <a href="#inspiration">Inspiration</a>
-      <span>|</span>
-      <a href="#how-to-help">How to Help</a>
-      <span>|</span>
       <a href="donate.html">Donate</a>
-      <span>|</span>
       <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
     </div>
   </footer>
 
   <script>
-    // Menú desplegable (=)
+    // Menú desplegable de 3 líneas
     const menuToggle = document.getElementById('menuToggle');
     const navDrawer = document.getElementById('navDrawer');
 
