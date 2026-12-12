@@ -6,14 +6,19 @@
   <title>Privacy Policy — A Small Punch To Life</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #ffffff;
+      --bg-left: #fffdf9;
+      --bg-center: #fff7f0;
+      --bg-right: #ffeadb;
       --orange: #ff7a2f;
-      --border: #ffe5d4;
-      --text: #1f1916;
-      --muted: #5c514b;
+      --orange-dark: #d95d18;
+      --pill-bg: rgba(255, 122, 47, 0.14);
+      --pill-border: rgba(255, 122, 47, 0.35);
+      --line: rgba(42, 33, 28, 0.12);
+      --text: #2a211c;
+      --muted: #5e5048;
     }
 
     * {
@@ -24,125 +29,355 @@
 
     body {
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      background-color: var(--bg);
       color: var(--text);
-      line-height: 1.7;
-      padding: 40px 20px;
+      min-height: 100vh;
+      line-height: 1.75;
+      background: linear-gradient(115deg, var(--bg-left) 0%, var(--bg-center) 52%, var(--bg-right) 100%);
+      padding: 28px 36px 32px;
     }
 
+    /* Barra superior con HOME + menú de 3 líneas */
+    header {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 16px;
+      position: relative;
+      z-index: 50;
+      margin-bottom: 24px;
+    }
+
+    .top-home {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 9px 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(42, 33, 28, 0.32);
+      background: rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(6px);
+      transition: all 0.25s ease;
+    }
+
+    .top-home:hover {
+      border-color: var(--orange);
+      background: var(--orange);
+      color: #ffffff;
+    }
+
+    .menu-toggle {
+      width: 40px;
+      height: 40px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 4.5px;
+      padding: 6px;
+      border-radius: 50%;
+      transition: background 0.2s ease;
+    }
+
+    .menu-toggle:hover {
+      background: rgba(255, 122, 47, 0.12);
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 20px;
+      height: 1.5px;
+      background-color: var(--text);
+      transition: transform 0.25s ease, opacity 0.2s ease, background-color 0.2s ease;
+    }
+
+    .menu-toggle:hover span {
+      background-color: var(--orange-dark);
+    }
+
+    .menu-toggle.open span:nth-child(1) {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    .menu-toggle.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle.open span:nth-child(3) {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    .nav-drawer {
+      position: fixed;
+      top: 76px;
+      right: 36px;
+      width: 240px;
+      background: rgba(255, 252, 248, 0.95);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--pill-border);
+      border-radius: 22px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: 0 18px 40px rgba(42, 33, 28, 0.08);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 60;
+    }
+
+    .nav-drawer.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .nav-drawer a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 10px 12px;
+      border-radius: 12px;
+      transition: background 0.2s ease, color 0.2s ease;
+      text-align: left;
+    }
+
+    .nav-drawer a:hover {
+      background: var(--pill-bg);
+      color: var(--orange-dark);
+    }
+
+    .nav-drawer .drawer-divider {
+      height: 1px;
+      background: var(--line);
+      margin: 6px 0;
+    }
+
+    /* Documento editorial */
     .container {
-      max-width: 640px;
+      max-width: 720px;
+      width: 100%;
       margin: 0 auto;
     }
 
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 24px;
+    .doc-header {
+      text-align: center;
+      padding-bottom: 32px;
       margin-bottom: 32px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--line);
     }
 
-    .brand img {
-      width: 240px;
-      max-width: 100%;
+    .logo {
+      width: 100%;
+      max-width: 390px;
       height: auto;
+      margin: 0 auto 20px;
       display: block;
     }
 
-    .back {
-      text-decoration: none;
-      color: var(--orange);
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.7rem;
       font-weight: 600;
-      font-size: 0.92rem;
-      white-space: nowrap;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--orange-dark);
+      margin-bottom: 10px;
     }
 
     h1 {
       font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
       margin-bottom: 6px;
     }
 
     .updated {
       color: var(--muted);
-      font-size: 0.85rem;
-      margin-bottom: 28px;
+      font-size: 0.82rem;
+    }
+
+    .doc-card {
+      background: rgba(255, 255, 255, 0.48);
+      border: 1px solid var(--pill-border);
+      border-radius: 26px;
+      padding: 36px 34px;
     }
 
     h2 {
-      font-size: 1.15rem;
+      font-size: 1.05rem;
+      font-weight: 600;
       margin-top: 24px;
       margin-bottom: 8px;
       color: var(--text);
     }
 
+    h2:first-child {
+      margin-top: 0;
+    }
+
     p {
       color: var(--muted);
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       margin-bottom: 14px;
     }
 
-    footer {
-      margin-top: 48px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      font-size: 0.85rem;
-      color: var(--muted);
-      text-align: center;
+    p:last-child {
+      margin-bottom: 0;
     }
 
-    @media (max-width: 480px) {
-      .top-bar {
-        flex-direction: column;
-        align-items: flex-start;
+    footer {
+      width: 100%;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-top: 48px;
+      padding-top: 24px;
+    }
+
+    .footer-links {
+      margin-top: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--orange-dark);
+    }
+
+    @media (max-width: 540px) {
+      body {
+        padding: 20px 18px 26px;
+      }
+      .nav-drawer {
+        right: 18px;
+        top: 68px;
+      }
+      .logo {
+        max-width: 310px;
+      }
+      .doc-card {
+        padding: 26px 20px;
       }
     }
   </style>
 </head>
 <body>
 
+  <header>
+    <a href="index.html" class="top-home">Home</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <nav class="nav-drawer" id="navDrawer" aria-label="Site navigation">
+    <a href="index.html">Home</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#inspiration">Inspiration — Punch</a>
+    <a href="index.html#how-to-help">How to Help</a>
+    <div class="drawer-divider"></div>
+    <a href="donate.html">Donate</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Use</a>
+  </nav>
+
   <div class="container">
-    <div class="top-bar">
-      <a href="index.html" class="brand">
-        <img src="logo.svg" alt="A Small Punch To Life Logo" />
+    <div class="doc-header">
+      <a href="index.html">
+        <img src="logo.svg" alt="A Small Punch To Life — Animal Welfare Foundation" class="logo" />
       </a>
-      <a href="index.html" class="back">← Back to Home</a>
+      <span class="eyebrow">Legal</span>
+      <h1>Privacy Policy</h1>
+      <p class="updated">Last updated: December 2026</p>
     </div>
 
-    <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: December 2026</p>
+    <div class="doc-card">
+      <h2>1. Overview</h2>
+      <p>
+        <strong>A Small Punch To Life</strong> respects your privacy. This website is an informational space dedicated to sharing our animal rescue mission and connecting visitors with our official channels.
+      </p>
 
-    <h2>1. Overview</h2>
-    <p>
-      <strong>A Small Punch To Life</strong> respects your privacy. This website is an informational space dedicated to sharing our animal rescue mission and connecting visitors with our official channels.
-    </p>
+      <h2>2. Information We Collect</h2>
+      <p>
+        If you voluntarily submit your email address through our "Stay connected" field, we use it solely to share updates about our foundation and rescue initiatives. Standard technical logs (such as IP address or browser type) may also be processed automatically by our hosting provider (GitHub Pages) strictly for security and site delivery.
+      </p>
 
-    <h2>2. Information We Collect</h2>
-    <p>
-      If you voluntarily submit your email address through our "Stay connected" form, we use it solely to share updates about our foundation and rescue initiatives. Standard technical logs (such as IP address or browser type) may also be processed automatically by our hosting provider (GitHub Pages) strictly for security and site delivery.
-    </p>
+      <h2>3. External Links</h2>
+      <p>
+        Our site includes links to external platforms such as Instagram. Once you leave our website, any interaction is governed by the privacy policy of that third-party platform.
+      </p>
 
-    <h2>3. External Links</h2>
-    <p>
-      Our site contains links to third-party platforms such as Instagram. Once you leave our website, any interaction is governed by the privacy policy of that external platform.
-    </p>
+      <h2>4. Donations</h2>
+      <p>
+        Online donations are currently coming soon. When enabled, contributions will be processed securely through trusted third-party payment providers, and we will never store payment credentials on this website.
+      </p>
 
-    <h2>4. Donations</h2>
-    <p>
-      Online donations are currently coming soon. When enabled, payments will be processed securely through trusted third-party payment providers, and we will never store your financial details on this website.
-    </p>
-
-    <h2>5. Contact</h2>
-    <p>
-      If you have any questions about this Privacy Policy or our foundation, please reach out to us via direct message on our official Instagram page.
-    </p>
+      <h2>5. Contact</h2>
+      <p>
+        If you have any questions about this Privacy Policy or our foundation, please reach out to us via direct message on our official Instagram page.
+      </p>
+    </div>
 
     <footer>
-      © 2026 A Small Punch To Life | Privacy Policy
+      <div>© 2026 A Small Punch To Life — Animal Welfare Foundation</div>
+      <div class="footer-links">
+        <a href="donate.html">Donate</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+      </div>
     </footer>
   </div>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navDrawer = document.getElementById('navDrawer');
+
+    menuToggle.addEventListener('click', function(e) {
+      e.stopPropagation();
+      const isOpen = navDrawer.classList.toggle('open');
+      menuToggle.classList.toggle('open', isOpen);
+      menuToggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    navDrawer.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navDrawer.classList.remove('open');
+        menuToggle.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    document.addEventListener('click', function(e) {
+      if (!navDrawer.contains(e.target) && !menuToggle.contains(e.target)) {
+        navDrawer.classList.remove('open');
+        menuToggle.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  </script>
 
 </body>
 </html>
