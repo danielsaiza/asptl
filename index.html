@@ -16,6 +16,7 @@
       --orange-dark: #d95d18;
       --pill-bg: rgba(255, 122, 47, 0.14);
       --pill-border: rgba(255, 122, 47, 0.35);
+      --line: rgba(42, 33, 28, 0.12);
       --text: #2a211c;
       --muted: #6e5f56;
     }
@@ -24,6 +25,10 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
@@ -37,18 +42,21 @@
       padding: 28px 36px 32px;
     }
 
-    /* Barra superior estilo editorial */
+    /* Barra superior con DONATE + menú = */
     header {
       width: 100%;
       display: flex;
       justify-content: flex-end;
       align-items: center;
+      gap: 16px;
+      position: relative;
+      z-index: 50;
     }
 
     .top-donate {
       text-decoration: none;
       color: var(--text);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -66,16 +74,107 @@
       color: #ffffff;
     }
 
-    /* Contenido central */
-    main {
-      max-width: 620px;
+    /* Botón de menú estilo = */
+    .menu-toggle {
+      width: 38px;
+      height: 38px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      padding: 6px;
+      border-radius: 50%;
+      transition: background 0.2s ease;
+    }
+
+    .menu-toggle:hover {
+      background: rgba(255, 122, 47, 0.12);
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 20px;
+      height: 1.5px;
+      background-color: var(--text);
+      transition: transform 0.25s ease, background-color 0.2s ease;
+    }
+
+    .menu-toggle:hover span {
+      background-color: var(--orange-dark);
+    }
+
+    .menu-toggle.open span:first-child {
+      transform: translateY(3.25px) rotate(45deg);
+    }
+
+    .menu-toggle.open span:last-child {
+      transform: translateY(-3.25px) rotate(-45deg);
+    }
+
+    /* Menú desplegable minimalista */
+    .nav-drawer {
+      position: fixed;
+      top: 76px;
+      right: 36px;
+      width: 240px;
+      background: rgba(255, 252, 248, 0.94);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--pill-border);
+      border-radius: 22px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: 0 18px 40px rgba(42, 33, 28, 0.08);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 60;
+    }
+
+    .nav-drawer.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .nav-drawer a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 10px 12px;
+      border-radius: 12px;
+      transition: background 0.2s ease, color 0.2s ease;
+      text-align: left;
+    }
+
+    .nav-drawer a:hover {
+      background: var(--pill-bg);
+      color: var(--orange-dark);
+    }
+
+    .nav-drawer .drawer-divider {
+      height: 1px;
+      background: var(--line);
+      margin: 6px 0;
+    }
+
+    /* Hero central */
+    .hero {
+      max-width: 640px;
       width: 100%;
-      margin: auto;
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 36px 0;
+      padding: 40px 0 64px;
     }
 
     .logo {
@@ -91,7 +190,7 @@
     }
 
     .subtitle {
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       color: var(--muted);
       line-height: 1.65;
       max-width: 440px;
@@ -102,14 +201,13 @@
       display: inline-block;
       text-decoration: none;
       color: var(--text);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       padding: 10px 28px;
       border-radius: 999px;
       border: 1px solid rgba(42, 33, 28, 0.35);
-      margin-bottom: 54px;
       transition: all 0.25s ease;
     }
 
@@ -119,13 +217,115 @@
       color: #ffffff;
     }
 
-    /* Ícono minimalista de Instagram */
+    /* Secciones editoriales (About, Inspiration, How to Help) */
+    .content-section {
+      max-width: 780px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 56px 0;
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--orange-dark);
+      margin-bottom: 12px;
+    }
+
+    .content-section h2 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    .section-text {
+      font-size: 0.94rem;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    /* Bloque destacado de Punch */
+    .inspiration-card {
+      background: rgba(255, 255, 255, 0.48);
+      border: 1px solid var(--pill-border);
+      border-radius: 26px;
+      padding: 36px 32px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* Grid minimalista de Cómo Ayudar */
+    .help-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 32px;
+      text-align: left;
+    }
+
+    .help-item {
+      background: rgba(255, 255, 255, 0.45);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px 20px;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .help-item:hover {
+      border-color: var(--orange);
+      transform: translateY(-2px);
+    }
+
+    .help-step {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--orange-dark);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .help-item h3 {
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .help-item p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* Bloque inferior: Instagram + Stay Connected */
+    .connect-section {
+      max-width: 620px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 56px 0 36px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
     .social-icon {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       color: var(--muted);
-      margin-bottom: 26px;
+      margin-bottom: 24px;
       transition: color 0.2s ease, transform 0.2s ease;
     }
 
@@ -134,7 +334,6 @@
       transform: translateY(-2px);
     }
 
-    /* Texto y cápsula de Stay Connected */
     .stay-title {
       font-size: 0.85rem;
       color: var(--muted);
@@ -240,12 +439,25 @@
       color: var(--orange-dark);
     }
 
+    @media (max-width: 720px) {
+      .help-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 540px) {
       body {
         padding: 20px 18px 26px;
       }
+      .nav-drawer {
+        right: 18px;
+        top: 68px;
+      }
       .logo {
         max-width: 340px;
+      }
+      .inspiration-card {
+        padding: 28px 20px;
       }
       .email-capsule {
         padding-left: 14px;
@@ -259,11 +471,27 @@
 </head>
 <body>
 
+  <!-- Barra superior: botón DONATE + botón menú = -->
   <header>
     <a href="donate.html" class="top-donate">Donate</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+    </button>
   </header>
 
-  <main>
+  <!-- Panel desplegable del menú = -->
+  <nav class="nav-drawer" id="navDrawer" aria-label="Site navigation">
+    <a href="#about">About</a>
+    <a href="#inspiration">Inspiration — Punch</a>
+    <a href="#how-to-help">How to Help</a>
+    <div class="drawer-divider"></div>
+    <a href="donate.html">Donate</a>
+    <a href="privacy.html">Privacy Policy</a>
+  </nav>
+
+  <!-- Portada principal -->
+  <section class="hero">
     <img src="logo.svg" alt="A Small Punch To Life — Animal Welfare Foundation" class="logo" />
 
     <p class="subtitle">
@@ -271,7 +499,59 @@
     </p>
 
     <a href="donate.html" class="cta-pill">Donate</a>
+  </section>
 
+  <!-- Sección About -->
+  <section id="about" class="content-section">
+    <span class="eyebrow">About</span>
+    <h2>Who We Are</h2>
+    <p class="section-text">
+      <strong>A Small Punch To Life</strong> is an animal welfare foundation built on the belief that even the smallest act of kindness can change an animal’s entire future. We focus on rescue support, shelter care, nourishment, and helping vulnerable animals find safe, permanent homes.
+    </p>
+  </section>
+
+  <!-- Sección Inspiration (Punch el monito) -->
+  <section id="inspiration" class="content-section">
+    <div class="inspiration-card">
+      <span class="eyebrow">Our Inspiration</span>
+      <h2>Punch, the Little Monkey</h2>
+      <p class="section-text">
+        Our name and symbol are inspired by <strong>Punch</strong>, a resilient little monkey whose bond with his plush monkey toy reminded the world how deeply animals seek comfort, warmth, and companionship. Just as Punch held onto something gentle to find strength, our foundation exists to offer that same reassuring push toward life, healing, and protection to every animal in need.
+      </p>
+    </div>
+  </section>
+
+  <!-- Sección How to Help -->
+  <section id="how-to-help" class="content-section">
+    <span class="eyebrow">Take Action</span>
+    <h2>How to Help</h2>
+    <p class="section-text">
+      Every gesture counts. Here is how you can stand beside us and make an immediate impact.
+    </p>
+
+    <div class="help-grid">
+      <div class="help-item">
+        <span class="help-step">01</span>
+        <h3>Adopt or Foster</h3>
+        <p>Open your home temporarily or forever to a rescued animal waiting for safety and affection.</p>
+      </div>
+
+      <div class="help-item">
+        <span class="help-step">02</span>
+        <h3>Support & Donate</h3>
+        <p>Contribute food, blankets, medical essentials, or upcoming direct donations for rescue care.</p>
+      </div>
+
+      <div class="help-item">
+        <span class="help-step">03</span>
+        <h3>Share Our Voice</h3>
+        <p>Follow and share our stories on Instagram so more animals can reach loving families.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bloque Instagram + Stay Connected -->
+  <section class="connect-section">
     <!-- Cambia el href por el enlace real de Instagram de tu fundación -->
     <a href="https://instagram.com" target="_blank" rel="noopener" class="social-icon" aria-label="Instagram">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -291,11 +571,18 @@
       <button type="submit">Stay Connected</button>
     </form>
     <p class="email-feedback" id="emailFeedback">Thank you for staying connected with us.</p>
-  </main>
+  </section>
 
+  <!-- Footer -->
   <footer>
     <div>© 2026 A Small Punch To Life — Animal Welfare Foundation</div>
     <div class="footer-links">
+      <a href="#about">About</a>
+      <span>|</span>
+      <a href="#inspiration">Inspiration</a>
+      <span>|</span>
+      <a href="#how-to-help">How to Help</a>
+      <span>|</span>
       <a href="donate.html">Donate</a>
       <span>|</span>
       <a href="privacy.html">Privacy Policy</a>
@@ -303,6 +590,34 @@
   </footer>
 
   <script>
+    // Menú desplegable (=)
+    const menuToggle = document.getElementById('menuToggle');
+    const navDrawer = document.getElementById('navDrawer');
+
+    menuToggle.addEventListener('click', function(e) {
+      e.stopPropagation();
+      const isOpen = navDrawer.classList.toggle('open');
+      menuToggle.classList.toggle('open', isOpen);
+      menuToggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    navDrawer.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navDrawer.classList.remove('open');
+        menuToggle.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    document.addEventListener('click', function(e) {
+      if (!navDrawer.contains(e.target) && !menuToggle.contains(e.target)) {
+        navDrawer.classList.remove('open');
+        menuToggle.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Formulario Stay Connected
     document.getElementById('stayConnectedForm').addEventListener('submit', function(e) {
       e.preventDefault();
       const input = document.getElementById('emailInput');
